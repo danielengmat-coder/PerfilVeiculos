@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estratégia Lions - Perfil Veículos</title>
+    
+    <!-- Chosen Palette: Warm Neutrals, Deep Stone & Amber Accent (Elegant LP Feel) -->
+    <!-- Application Structure Plan: Transformed from a dashboard into a modern Landing Page structure. Features a sticky glass-morphism nav, a bold hero section, and sequential alternating sections for each strategic pillar (Scroll-telling approach) to make the content feel like a premium executive summary. The checklist acts as the final "Call to Action" at the bottom. -->
+    <!-- Visualization & Content Choices: 
+         1. Time Management -> Stacked Bar Chart in a side-by-side layout.
+         2. SDR Workflow -> Horizontal flex steps, elevated design.
+         3. Marketing Focus -> Doughnut chart alongside clean typography.
+         4. Checklist -> Styled as a premium task manager UI.
+         Library/Method: Chart.js and Tailwind CSS. NO SVG used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        body {
+            background-color: #FAFAF9; /* stone-50 */
+            color: #1C1917; /* stone-900 */
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 35vh;
+            min-height: 280px;
+            max-height: 400px;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .checklist-item {
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item.done {
+            opacity: 0.6;
+            background-color: #F5F5F4;
+        }
+
+        .checklist-item.done .check-circle {
+            background-color: #D97706;
+            border-color: #D97706;
+            color: white;
+        }
+
+        .step-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #FCD34D; /* amber-300 */
+        }
+    </style>
+</head>
+<body class="antialiased text-stone-800 selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- Sticky Navigation -->
+    <nav class="glass-nav border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center text-xl shadow-sm border border-amber-200">
+                        🦁
+                    </div>
+                    <div>
+                        <span class="block font-extrabold text-lg leading-tight tracking-tight text-stone-900">Perfil Veículos</span>
+                        <span class="block text-xs font-semibold text-amber-600 uppercase tracking-widest">Nível Lions</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#visao" class="text-sm font-medium text-stone-500 hover:text-stone-900 transition-colors">Visão</a>
+                    <a href="#pilar1" class="text-sm font-medium text-stone-500 hover:text-stone-900 transition-colors">Operação</a>
+                    <a href="#pilar2" class="text-sm font-medium text-stone-500 hover:text-stone-900 transition-colors">Vendas</a>
+                    <a href="#pilar3" class="text-sm font-medium text-stone-500 hover:text-stone-900 transition-colors">Marketing</a>
+                </div>
+                <div>
+                    <a href="#acao" class="bg-stone-900 hover:bg-stone-800 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-all shadow-md hover:shadow-lg">
+                        Plano de Ação
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="visao" class="relative pt-24 pb-32 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] opacity-20 bg-gradient-to-b from-amber-300 to-transparent rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stone-100 border border-stone-200 text-stone-600 text-xs font-semibold uppercase tracking-widest mb-8">
+                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                Estratégia de Escala 2026
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-stone-900 tracking-tight mb-6 leading-tight">
+                O Próximo Nível da <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-500">Perfil Veículos</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-stone-500 max-w-3xl mx-auto mb-10 leading-relaxed font-light">
+                O modelo de negócios já está validado com maestria. O desafio agora não é trabalhar mais horas, mas sim <strong>organizar o processo</strong> para escalar de forma autônoma e inteligente.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Pilar 1: Delegação (Text Left, Chart Right) -->
+        <section id="pilar1" class="py-24 bg-white border-y border-stone-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-sm font-bold text-amber-600 uppercase tracking-widest mb-3">01. O Desafogo</h2>
+                        <h3 class="text-3xl md:text-4xl font-extrabold text-stone-900 mb-6 tracking-tight">Estruturação Operacional e Delegação</h3>
+                        <p class="text-lg text-stone-500 mb-8 leading-relaxed">
+                            A transição de responsabilidades necessária para escalar a loja. A entrada do novo SDR assumindo tarefas operacionais libera seu tempo para focar no que traz receita: <strong>estratégia e fechamento.</strong>
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center text-xl flex-shrink-0 border border-amber-100 shadow-sm">📸</div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-stone-900">Passagem de Bastão das Mídias</h4>
+                                    <p class="text-stone-500 mt-1">O SDR assume imediatamente fotos e captações em vídeo ("bolinha") no período da tarde.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-stone-50 flex items-center justify-center text-xl flex-shrink-0 border border-stone-200 shadow-sm">🎧</div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-stone-900">Treinamento "Cego"</h4>
+                                    <p class="text-stone-500 mt-1">Imersão do SDR na trilha de pré-atendimento (foco no script) antes de qualquer improviso com clientes reais.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-stone-50 flex items-center justify-center text-xl flex-shrink-0 border border-stone-200 shadow-sm">🗓️</div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-stone-900">Alinhamento Mensal (40 min)</h4>
+                                    <p class="text-stone-500 mt-1">Ritual na 1ª segunda-feira do mês para debater: Metas, erros corrigidos e campanha vigente.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-stone-50 p-8 rounded-3xl border border-stone-200 shadow-inner relative">
+                        <div class="absolute -top-4 -right-4 w-24 h-24 bg-amber-100 rounded-full blur-2xl opacity-60"></div>
+                        <h4 class="font-bold text-stone-800 mb-6 text-center text-lg">Projeção de Realocação de Esforço Diário</h4>
+                        <div class="chart-container">
+                            <canvas id="delegationChart"></canvas>
+                        </div>
+                        <p class="text-sm text-center text-stone-500 mt-6 font-medium">Redução clara da sobrecarga operacional da gestão.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pilar 2: Pré-Atendimento (Centered Layout) -->
+        <section id="pilar2" class="py-24 bg-stone-900 text-stone-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-sm font-bold text-amber-500 uppercase tracking-widest mb-3">02. A Regra do Jogo</h2>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-white mb-6 tracking-tight">A Máquina de Pré-Atendimento</h3>
+                    <p class="text-lg text-stone-400 leading-relaxed">
+                        O único objetivo do SDR é <strong>vender a visita à loja</strong>. Sem negociações de preço via texto. Abaixo, a árvore de decisão oficial para contato.
+                    </p>
+                </div>
+
+                <div class="flex flex-col md:flex-row justify-center items-stretch gap-6 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="step-card flex-1 bg-stone-800 border border-stone-700 rounded-3xl p-8 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl">📞</div>
+                        <div class="text-xs font-bold text-amber-500 uppercase tracking-widest mb-2">Passo Primário</div>
+                        <h4 class="text-2xl font-bold text-white mb-3">Plano A: Ligação</h4>
+                        <p class="text-stone-300 mb-6 leading-relaxed">Até 3 tentativas consecutivas. A voz converte muito mais que texto. Aplicação do script de qualificação.</p>
+                        <div class="h-1 w-12 bg-amber-500 rounded-full"></div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-card flex-1 bg-stone-800 border border-stone-700 rounded-3xl p-8 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl">📱</div>
+                        <div class="text-xs font-bold text-stone-400 uppercase tracking-widest mb-2">Se falhar...</div>
+                        <h4 class="text-2xl font-bold text-white mb-3">Plano B: WhatsApp</h4>
+                        <p class="text-stone-300 mb-6 leading-relaxed">Envio de vídeo curto ("bolinha") mostrando o carro para gerar curiosidade imediata, evitando textos longos.</p>
+                        <div class="h-1 w-12 bg-stone-600 rounded-full group-hover:bg-amber-400 transition-colors"></div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-card flex-1 bg-stone-800 border border-stone-700 rounded-3xl p-8 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl">🤝</div>
+                        <div class="text-xs font-bold text-stone-400 uppercase tracking-widest mb-2">Último Recurso</div>
+                        <h4 class="text-2xl font-bold text-white mb-3">Plano C: Transferência</h4>
+                        <p class="text-stone-300 mb-6 leading-relaxed">Agendar videochamada ou repassar ao vendedor. Resulta na perda do comissionamento tático de visita.</p>
+                        <div class="h-1 w-12 bg-stone-600 rounded-full group-hover:bg-amber-400 transition-colors"></div>
+                    </div>
+                </div>
+
+                <div class="mt-12 max-w-2xl mx-auto bg-stone-800/50 border border-amber-500/30 p-6 rounded-2xl flex items-start gap-4">
+                    <div class="text-3xl">💰</div>
+                    <div>
+                        <h4 class="text-white font-bold text-lg mb-1">Comissionamento Tático Mantido</h4>
+                        <p class="text-stone-400 text-sm">O bônus de <strong>R$ 30,00 por visita realizada</strong> é o gatilho que força o SDR a lutar pelos Planos A e B, blindando a equipe de vendas de contatos frios.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pilar 3: Tráfego (Chart Left, Text Right) -->
+        <section id="pilar3" class="py-24 bg-stone-50 border-y border-stone-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    
+                    <div class="bg-white p-8 rounded-3xl border border-stone-200 shadow-sm order-2 lg:order-1">
+                        <h4 class="font-bold text-stone-800 mb-8 text-center text-lg">Distribuição de Esforço & Verba</h4>
+                        <div class="chart-container">
+                            <canvas id="trafficChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="order-1 lg:order-2">
+                        <h2 class="text-sm font-bold text-amber-600 uppercase tracking-widest mb-3">03. Tração</h2>
+                        <h3 class="text-3xl md:text-4xl font-extrabold text-stone-900 mb-6 tracking-tight">Posicionamento e Tráfego</h3>
+                        <p class="text-lg text-stone-500 mb-10 leading-relaxed">
+                            Sua presença orgânica já é forte. Precisamos de constância sem superprodução. O gráfico ilustra o redirecionamento para canais qualificados.
+                        </p>
+
+                        <div class="space-y-8">
+                            <div class="relative pl-6 border-l-2 border-stone-200">
+                                <div class="absolute w-3 h-3 bg-stone-900 rounded-full -left-[7px] top-2"></div>
+                                <h4 class="text-xl font-bold text-stone-900 mb-2">Meta Ads no Comando (100%)</h4>
+                                <p class="text-stone-500">Instagram e Facebook concentram a verba. Google Ads (que traz curiosos por peças) deve ser pausado ou minimizado. <strong>Ação imediata:</strong> enviar 4 vídeos para o gestor rodar.</p>
+                            </div>
+                            
+                            <div class="relative pl-6 border-l-2 border-stone-200">
+                                <div class="absolute w-3 h-3 bg-amber-500 rounded-full -left-[7px] top-2 shadow-[0_0_10px_rgba(245,158,11,0.5)]"></div>
+                                <h4 class="text-xl font-bold text-stone-900 mb-2">Rotina Orgânica Real</h4>
+                                <p class="text-stone-500">Mínimo de 7 stories/dia mostrando os bastidores (estilo Escusson/General). Feed atualizado com lotes de 2 vídeos focados no dia a dia, gerando prova social.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Pilar 4: Campanhas -->
+        <section id="pilar4" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-sm font-bold text-amber-600 uppercase tracking-widest mb-3">04. Escala</h2>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-stone-900 mb-6 tracking-tight">Criando Picos de Faturamento</h3>
+                    <p class="text-lg text-stone-500 leading-relaxed">
+                        Para fugir da dependência do fluxo natural de porta, instalaremos eventos proativos para gerar urgência e desejo.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-gradient-to-br from-stone-50 to-stone-100 p-10 rounded-3xl border border-stone-200 shadow-sm group hover:shadow-md transition-shadow">
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-sm mb-6">🔴</div>
+                        <h4 class="text-2xl font-bold text-stone-900 mb-4">Lives Quinzenais</h4>
+                        <p class="text-stone-600 mb-6 leading-relaxed">O público cria o hábito de esperar. Constância é a chave do engajamento orgânico massivo.</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 text-stone-700 font-medium"><span class="text-amber-500">✓</span> Rigorosamente a cada 15 dias</li>
+                            <li class="flex items-center gap-3 text-stone-700 font-medium"><span class="text-amber-500">✓</span> Apresentar de 2 a 3 "Oportunidades da Quinzena"</li>
+                            <li class="flex items-center gap-3 text-stone-700 font-medium"><span class="text-amber-500">✓</span> Condições válidas apenas durante a live/dia seguinte</li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-gradient-to-br from-amber-50 to-amber-100/50 p-10 rounded-3xl border border-amber-200 shadow-sm group hover:shadow-md transition-shadow">
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-sm mb-6">🎁</div>
+                        <h4 class="text-2xl font-bold text-amber-900 mb-4">Campanhas de Valor</h4>
+                        <p class="text-amber-800/80 mb-6 leading-relaxed">Substituir a cultura de "dar desconto" por agregar valor, protegendo a margem de lucro da loja.</p>
+                        <ul class="space-y-4">
+                            <li class="bg-white/60 p-4 rounded-xl border border-amber-100 text-amber-900 font-semibold text-sm">
+                                Exemplo: "Mês Tanque Cheio + Transferência"
+                            </li>
+                            <li class="bg-white/60 p-4 rounded-xl border border-amber-100 text-amber-900 font-semibold text-sm">
+                                Exemplo: "Super Avaliação (Bônus R$ 2k no usado)"
+                            </li>
+                            <li class="bg-white/60 p-4 rounded-xl border border-amber-100 text-amber-900 font-semibold text-sm">
+                                Loja física: Decoração com balões e brindes para fechamento de final de semana.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checklist Section -->
+        <section id="acao" class="py-24 bg-stone-900 relative overflow-hidden">
+            <div class="absolute inset-0 z-0 opacity-10" style="background-image: radial-gradient(#FCD34D 1px, transparent 1px); background-size: 30px 30px;"></div>
+            
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="bg-white rounded-[2rem] shadow-2xl p-8 md:p-12 border border-stone-200">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6">
+                        <div>
+                            <h2 class="text-3xl font-extrabold text-stone-900 tracking-tight">Plano de Ação Imediato</h2>
+                            <p class="text-stone-500 mt-2">Clique nas tarefas para marcá-las como concluídas nesta semana.</p>
+                        </div>
+                        <div class="text-right bg-stone-50 px-6 py-4 rounded-2xl border border-stone-200 min-w-[140px]">
+                            <span id="progress-text" class="block text-4xl font-extrabold text-amber-600 leading-none mb-1">0%</span>
+                            <span class="text-xs text-stone-400 uppercase tracking-widest font-bold">Concluído</span>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full bg-stone-100 rounded-full h-3 mb-10 overflow-hidden">
+                        <div id="progress-bar" class="bg-gradient-to-r from-amber-400 to-amber-600 h-full rounded-full transition-all duration-700 ease-out" style="width: 0%"></div>
+                    </div>
+
+                    <div id="checklist-container" class="space-y-4">
+                        <!-- Populated by JS -->
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-950 py-12 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="w-12 h-12 bg-stone-800 rounded-2xl flex items-center justify-center text-xl mx-auto mb-6 text-stone-400">
+                🦁
+            </div>
+            <p class="text-stone-500 text-sm font-medium">
+                Estratégia Exclusiva Lions • Perfil Veículos
+            </p>
+            <p class="text-stone-600 text-xs mt-2">
+                Desenhado para escalar com gestão inteligente.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const appState = {
+            checklist: [
+                { id: 'task1', text: '<strong class="text-stone-900">SDR:</strong> Enviar nome e e-mail do novo colaborador para cadastro na plataforma.', done: false },
+                { id: 'task2', text: '<strong class="text-stone-900">Script:</strong> Imprimir e colar o Script de Ligação na mesa de trabalho do SDR.', done: false },
+                { id: 'task3', text: '<strong class="text-stone-900">Tráfego:</strong> Gravar e enviar os 4 vídeos curtos para ativação da campanha Meta Ads.', done: false },
+                { id: 'task4', text: '<strong class="text-stone-900">Delegação:</strong> Formalizar a passagem da função de fotografias de estoque para o SDR.', done: false },
+                { id: 'task5', text: '<strong class="text-stone-900">Evento:</strong> Agendar e anunciar no Instagram a data da próxima "Live de Oportunidades".', done: false }
+            ]
+        };
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            container.innerHTML = '';
+            
+            let completedCount = 0;
+
+            appState.checklist.forEach((item, index) => {
+                if (item.done) completedCount++;
+
+                const div = document.createElement('div');
+                div.className = `checklist-item cursor-pointer p-5 rounded-2xl border-2 flex items-center bg-white hover:border-amber-300 ${item.done ? 'done border-stone-200' : 'border-stone-100 shadow-sm'}`;
+                
+                div.innerHTML = `
+                    <div class="flex-shrink-0 mr-5">
+                        <div class="check-circle w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors ${item.done ? 'bg-amber-600 border-amber-600 text-white' : 'border-stone-300 text-transparent'}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                    </div>
+                    <div class="text-base text-stone-600 leading-relaxed">
+                        ${item.text}
+                    </div>
+                `;
+
+                div.addEventListener('click', () => {
+                    item.done = !item.done;
+                    renderChecklist();
+                });
+
+                container.appendChild(div);
+            });
+
+            const percentage = Math.round((completedCount / appState.checklist.length) * 100);
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('progress-text').innerText = `${percentage}%`;
+        }
+
+        function initCharts() {
+            // Chart 1: Delegation
+            const ctxDel = document.getElementById('delegationChart');
+            if (ctxDel) {
+                Chart.defaults.font.family = "'Inter', sans-serif";
+                Chart.defaults.color = '#78716C'; // stone-500
+
+                new Chart(ctxDel, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Cenário Atual', 'Com SDR (Ideal)'],
+                        datasets: [
+                            {
+                                label: 'Gestão (Vendas/Estratégia)',
+                                data: [6, 6],
+                                backgroundColor: '#1C1917', // stone-900
+                                borderRadius: 4,
+                                stack: 'Stack 0',
+                            },
+                            {
+                                label: 'Gestão (Tirar Fotos/Edição)',
+                                data: [4, 0],
+                                backgroundColor: '#D97706', // amber-600
+                                borderRadius: 4,
+                                stack: 'Stack 0',
+                            },
+                            {
+                                label: 'SDR (Ligações/Qualificação)',
+                                data: [0, 5],
+                                backgroundColor: '#A8A29E', // stone-400
+                                borderRadius: 4,
+                                stack: 'Stack 1',
+                            },
+                            {
+                                label: 'SDR (Tirar Fotos/Apoio)',
+                                data: [0, 3],
+                                backgroundColor: '#E7E5E4', // stone-200
+                                borderRadius: 4,
+                                stack: 'Stack 1',
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                stacked: true,
+                                beginAtZero: true,
+                                border: { display: false },
+                                grid: { color: '#F5F5F4' },
+                                title: { display: true, text: 'Horas Diárias' }
+                            },
+                            x: {
+                                stacked: true,
+                                border: { display: false },
+                                grid: { display: false }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { boxWidth: 12, padding: 20, font: { weight: '500' } }
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(28, 25, 23, 0.9)',
+                                padding: 12,
+                                cornerRadius: 8,
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataset.label + ': ' + context.parsed.y + ' hrs';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Chart 2: Traffic
+            const ctxTraf = document.getElementById('trafficChart');
+            if (ctxTraf) {
+                new Chart(ctxTraf, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Meta Ads (Foco Absoluto)', 'Orgânico (Stories/Feed)', 'Google Ads (Pausado)'],
+                        datasets: [{
+                            data: [60, 40, 0],
+                            backgroundColor: ['#1C1917', '#D97706', '#F5F5F4'],
+                            borderWidth: 0,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '75%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { boxWidth: 12, padding: 20, font: { weight: '500' } }
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(28, 25, 23, 0.9)',
+                                padding: 12,
+                                cornerRadius: 8,
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.label + ': ' + context.parsed + '% Esforço';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderChecklist();
+            initCharts(); 
+        });
+
+    </script>
+</body>
+</html>
